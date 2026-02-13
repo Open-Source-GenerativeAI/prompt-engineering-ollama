@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="ollamaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="modelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="notebookGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="apiGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="520" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="450" y="42" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700" letter-spacing="0.5">Prompt Engineering with Ollama — Architecture</text>
+  <line x1="280" y1="54" x2="620" y2="54" stroke="#334155" stroke-width="1"/>
+
+  <!-- ═══════════ LAYER 1: Ollama Server ═══════════ -->
+  <rect x="40" y="80" width="200" height="100" rx="12" fill="url(#ollamaGrad)" filter="url(#shadow)"/>
+  <text x="140" y="118" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">🦙  Ollama Server</text>
+  <text x="140" y="142" text-anchor="middle" fill="#dbeafe" font-size="11">localhost:11434</text>
+  <text x="140" y="162" text-anchor="middle" fill="#bfdbfe" font-size="10">Local inference runtime</text>
+
+  <!-- ═══════════ LAYER 2: Model ═══════════ -->
+  <rect x="40" y="210" width="200" height="90" rx="12" fill="url(#modelGrad)" filter="url(#shadow)"/>
+  <text x="140" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">🧠  Qwen3 0.6B</text>
+  <text x="140" y="272" text-anchor="middle" fill="#ede9fe" font-size="11">Lightweight LLM</text>
+  <text x="140" y="288" text-anchor="middle" fill="#ddd6fe" font-size="10">Runs 100% on your machine</text>
+
+  <!-- Arrow: Ollama → Model -->
+  <line x1="140" y1="180" x2="140" y2="210" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <defs><marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker></defs>
+
+  <!-- ═══════════ LAYER 3: REST API ═══════════ -->
+  <rect x="310" y="140" width="200" height="80" rx="12" fill="url(#apiGrad)" filter="url(#shadow)"/>
+  <text x="410" y="173" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">⚡  REST API</text>
+  <text x="410" y="196" text-anchor="middle" fill="#fef3c7" font-size="11">POST /api/generate</text>
+  <text x="410" y="210" text-anchor="middle" fill="#fde68a" font-size="10">JSON request ↔ response</text>
+
+  <!-- Arrow: Ollama → API -->
+  <path d="M240,130 Q275,130 310,160" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <!-- Arrow: Model → API -->
+  <path d="M240,250 Q310,250 320,210" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- ═══════════ LAYER 4: Python + Jupyter ═══════════ -->
+  <rect x="580" y="80" width="280" height="100" rx="12" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="720" y="108" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">🐍  Python &amp; Jupyter Notebooks</text>
+  <line x1="600" y1="118" x2="840" y2="118" stroke="#1e40af" stroke-width="1"/>
+  <text x="720" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11">import requests</text>
+  <text x="720" y="158" text-anchor="middle" fill="#94a3b8" font-size="10.5">get_completion(prompt, temperature)</text>
+  <text x="720" y="174" text-anchor="middle" fill="#64748b" font-size="10">Sends prompts → Receives completions</text>
+
+  <!-- Arrow: API → Python -->
+  <path d="M510,170 L580,140" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowYellow)"/>
+  <defs><marker id="arrowYellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#fbbf24"/></marker></defs>
+
+  <!-- ═══════════ LAYER 5: Notebook Labs ═══════════ -->
+  <g transform="translate(580, 210)">
+    <rect x="0" y="0" width="280" height="270" rx="12" fill="#0f2818" stroke="#10b981" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="140" y="26" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">📓  Prompt Engineering Labs</text>
+    <line x1="20" y1="36" x2="260" y2="36" stroke="#065f46" stroke-width="1"/>
+
+    <!-- Lab items -->
+    <g fill="#d1fae5" font-size="11.5">
+      <rect x="16" y="48" width="248" height="30" rx="6" fill="#064e3b" opacity="0.6"/>
+      <text x="28" y="68"><tspan fill="#34d399" font-weight="600">01</tspan>  Guidelines for Prompting</text>
+
+      <rect x="16" y="86" width="248" height="30" rx="6" fill="#064e3b" opacity="0.6"/>
+      <text x="28" y="106"><tspan fill="#34d399" font-weight="600">02</tspan>  Iterative Prompt Development</text>
+
+      <rect x="16" y="124" width="248" height="30" rx="6" fill="#064e3b" opacity="0.6"/>
+      <text x="28" y="144"><tspan fill="#34d399" font-weight="600">03</tspan>  Summarizing</text>
+
+      <rect x="16" y="162" width="248" height="30" rx="6" fill="#064e3b" opacity="0.6"/>
+      <text x="28" y="182"><tspan fill="#34d399" font-weight="600">04</tspan>  Inferring</text>
+
+      <rect x="16" y="200" width="248" height="30" rx="6" fill="#064e3b" opacity="0.6"/>
+      <text x="28" y="220"><tspan fill="#34d399" font-weight="600">05</tspan>  Expanding</text>
+
+      <rect x="16" y="238" width="248" height="30" rx="6" fill="#064e3b" opacity="0.6"/>
+      <text x="28" y="258"><tspan fill="#34d399" font-weight="600">06</tspan>  Transforming</text>
+    </g>
+  </g>
+
+  <!-- Arrow: Python → Labs -->
+  <line x1="720" y1="180" x2="720" y2="210" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <defs><marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#10b981"/></marker></defs>
+
+  <!-- ═══════════ Left-side flow labels ═══════════ -->
+  <g font-size="10" fill="#475569">
+    <text x="40" y="332" text-anchor="start">
+      <tspan fill="#64748b" font-weight="600">DATA FLOW</tspan>
+    </text>
+    <!-- Flow steps -->
+    <rect x="40" y="344" width="240" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="58" y="366" fill="#94a3b8" font-size="11">❶  User writes prompt in notebook</text>
+
+    <rect x="40" y="388" width="240" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="58" y="410" fill="#94a3b8" font-size="11">❷  Python sends request to Ollama</text>
+
+    <rect x="40" y="432" width="240" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="58" y="454" fill="#94a3b8" font-size="11">❸  Qwen3 generates completion</text>
+
+    <rect x="40" y="476" width="240" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="58" y="498" fill="#94a3b8" font-size="11">❹  Response returned to notebook</text>
+  </g>
+
+  <!-- ═══════════ Badges (bottom-center) ═══════════ -->
+  <g transform="translate(340, 370)">
+    <rect x="0" y="0" width="190" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="21" fill="#94a3b8" font-size="10.5">🔒  100% Local  ·  No API Keys</text>
+
+    <rect x="0" y="42" width="190" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="63" fill="#94a3b8" font-size="10.5">🖥️  Windows · macOS · Linux</text>
+
+    <rect x="0" y="84" width="190" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="105" fill="#94a3b8" font-size="10.5">📦  Python 3.9+  ·  Jupyter</text>
+  </g>
+
+</svg>
